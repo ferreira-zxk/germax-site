@@ -659,12 +659,3 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 
 
 .cta-in h2+p{margin-top:10px}
-
-/* Botões dos cartões de seguro: mesmo tamanho, largura e alinhamento.
-   "Cotar" (principal, dourado) em cima e "Conhecer opções" (contorno) embaixo. */
-@media(min-width:560px){
-  .card-acoes{flex-direction:column-reverse;align-items:stretch;gap:8px;padding-top:16px}
-  .card-acoes .card-cotar,.card .mais{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 14px;border-radius:3px;font:600 15px/1.2 var(--sans)}
-  .card .mais{border:1.5px solid var(--tinta);color:var(--tinta);text-decoration:none;transition:background .15s,color .15s}
-  .card:hover .mais{background:var(--tinta);color:var(--papel)}
-}
