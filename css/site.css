@@ -656,3 +656,12 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 .depois li{display:flex;gap:12px;align-items:flex-start;color:var(--texto-2)}
 .depois span{display:grid;place-items:center;flex:none;width:26px;height:26px;border:1.5px solid var(--ouro);border-radius:50%;color:var(--ouro-texto);font-size:13px;font-weight:700}
 @media(max-width:959px){.zap-fundo{min-height:0}.apoio{margin-top:8px}}
+
+/* ---------- Texto justificado ----------
+   Parágrafos corridos ficam justificados. A hifenização (pt-BR) quebra palavras longas
+   para não abrir buracos entre as palavras, principalmente no celular.
+   :where() mantém a regra fraca, então alinhamentos específicos continuam valendo. */
+:where(main, .rodape, footer) :where(p, li, dd){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.citacao,.sobre-numeros li,.sobre-numeros p,.sobre-numeros dd,.zap-balao,.erro,.dica,.status,.pequeno,.previa,.op-nome,.garantias li,.trilha li,.btn,.consent span{text-align:left;hyphens:manual}
+/* Títulos e textos curtos de cartões ficam à esquerda: em colunas estreitas o justificado abre buracos */
+:where(main, footer) :where(h1,h2,h3,h4,h5,h6), .card p{text-align:left;hyphens:manual}
