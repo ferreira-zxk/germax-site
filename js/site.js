@@ -284,14 +284,42 @@
     };
     const $ = id => document.getElementById(id);
     const selecao = $('modalidade');
+    const grade = form.querySelector('.grade-seguros');
+    const radios = form.querySelectorAll('input[name="modalidade-opcao"]');
+
+    /* Blocos de seguro (botões com ícone) espelham o select escondido, que é o que o formulário valida */
+    const sincronizarBlocos = () => radios.forEach(r => { r.checked = r.value === selecao.value; });
+    radios.forEach(r => r.addEventListener('change', () => {
+      selecao.value = r.value;
+      selecao.dispatchEvent(new Event('change'));
+      atualizarPrevia();
+    }));
+
+    /* Prévia ao vivo da mensagem que vai para o WhatsApp */
+    const montarTexto = () => {
+      const v = id => $(id).value.trim();
+      const linhas = ['Olá, gostaria de uma cotação de ' + (nomes[v('modalidade')] || 'seguro') + '.'];
+      const dados = [];
+      if (v('nome')) dados.push('Nome: ' + v('nome'));
+      if (v('whatsapp')) dados.push('WhatsApp: ' + v('whatsapp'));
+      if (v('email')) dados.push('E-mail: ' + v('email'));
+      if (v('cidade')) dados.push('Cidade/UF: ' + v('cidade'));
+      if (v('mensagem')) dados.push('Mensagem: ' + v('mensagem'));
+      if (dados.length) linhas.push('', ...dados);
+      return linhas.join('\n');
+    };
+    const zap = $('zap-texto');
+    const atualizarPrevia = () => { if (zap) zap.textContent = montarTexto(); };
+    form.addEventListener('input', atualizarPrevia);
 
     /* Pré-seleciona a modalidade vinda do botão "Quero cotar..." (cotacao.html#automovel) */
     const aplicarHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
-      if (Object.prototype.hasOwnProperty.call(nomes, h)) selecao.value = h;
+      if (Object.prototype.hasOwnProperty.call(nomes, h)) { selecao.value = h; sincronizarBlocos(); }
     };
     aplicarHash();
-    window.addEventListener('hashchange', aplicarHash);
+    atualizarPrevia();
+    window.addEventListener('hashchange', () => { aplicarHash(); atualizarPrevia(); });
 
     /* Formata o WhatsApp ao sair do campo, sem atrapalhar a digitação */
     const tel = $('whatsapp');
@@ -337,7 +365,11 @@
       const a = e.target.closest('a[data-campo]');
       if (!a) return;
       e.preventDefault();
-      $(a.dataset.campo).focus();
+      if (a.dataset.campo === 'modalidade' && radios.length && grade.offsetParent) {
+        (form.querySelector('input[name="modalidade-opcao"]:checked') || radios[0]).focus();
+      } else {
+        $(a.dataset.campo).focus();
+      }
     });
 
     const sucesso = $('sucesso');

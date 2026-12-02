@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fazer cotação de seguro | GERMAX Confresa-MT</title>
-<meta name="description" content="Peça sua cotação de seguro com a GERMAX. Formulário curto com envio pelo WhatsApp.">
+<meta name="description" content="Peça sua cotação de seguro com a GERMAX em cerca de 1 minuto. Formulário curto com envio pelo WhatsApp, sem compromisso.">
 <meta property="og:title" content="Fazer cotação de seguro | GERMAX Confresa-MT">
-<meta property="og:description" content="Peça sua cotação de seguro com a GERMAX. Formulário curto com envio pelo WhatsApp.">
+<meta property="og:description" content="Peça sua cotação de seguro com a GERMAX em cerca de 1 minuto. Formulário curto com envio pelo WhatsApp, sem compromisso.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111111">
@@ -40,42 +40,70 @@
   </div>
 </header>
 <main id="conteudo" tabindex="-1">
-<section class="abertura" aria-labelledby="h1" style="padding-bottom:16px">
+<section class="cot-topo" aria-labelledby="h1">
   <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Cotação</li></ol></nav>
     <h1 id="h1">Peça sua cotação</h1>
-    <p class="lead">Preencha os dados abaixo. Ao continuar, o WhatsApp abre com a mensagem pronta para você revisar e enviar à GERMAX.</p>
+    <p class="lead">Leva cerca de 1 minuto. No fim, o WhatsApp abre com a mensagem pronta para você revisar e enviar à GERMAX.</p>
+    <ul class="garantias">
+      <li><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem compromisso</li>
+      <li><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Só os dados necessários</li>
+      <li><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nada fica salvo no site</li>
+    </ul>
   </div>
 </section>
-<section class="secao" style="padding-top:16px" aria-label="Formulário de cotação">
+<section class="secao cot-corpo" aria-label="Formulário de cotação">
   <div class="wrap form-area">
     <div>
       <form id="form-cotacao" class="form" novalidate>
         <div id="resumo-erros" class="resumo-erros" tabindex="-1" role="alert" hidden><p id="resumo-titulo"></p><ul id="resumo-lista"></ul></div>
-        <div class="campos">
-          <div class="campo"><label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
-            <p id="nome-erro" class="erro" hidden></p></div>
-          <div class="campo"><label for="whatsapp">WhatsApp com DDD</label>
-            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(66) 99999-0000" required aria-describedby="whatsapp-erro">
-            <p id="whatsapp-erro" class="erro" hidden></p></div>
-          <div class="campo"><label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erro">
-            <p id="email-erro" class="erro" hidden></p></div>
-          <div class="campo"><label for="cidade">Cidade/UF</label>
-            <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Confresa-MT" required aria-describedby="cidade-erro">
-            <p id="cidade-erro" class="erro" hidden></p></div>
-          <div class="campo cheio"><label for="modalidade">Seguro de interesse</label>
-            <select id="modalidade" name="modalidade" required aria-describedby="modalidade-erro"><option value="">Escolha uma opção</option><option value="automovel">Automóvel</option><option value="motocicleta">Motocicleta</option><option value="vida">Vida</option><option value="residencial">Residencial</option><option value="empresarial">Empresarial</option><option value="saude">Saúde</option><option value="rural">Rural / Agronegócio</option><option value="outros">Outros seguros</option></select>
-            <p id="modalidade-erro" class="erro" hidden></p></div>
-          <div class="campo cheio"><label for="mensagem">Mensagem <span class="opc">(opcional)</span></label>
-            <textarea id="mensagem" name="mensagem" maxlength="600" aria-describedby="mensagem-dica"></textarea>
-            <p id="mensagem-dica" class="dica">Conte o que quer proteger. Não envie documentos nem dados de saúde por aqui.</p></div>
-          <div class="campo cheio"><label class="consent" for="consentimento">
+
+        <fieldset class="etapa">
+          <legend><span class="etapa-num" aria-hidden="true">1</span>Qual seguro você procura?</legend>
+          <div class="grade-seguros" role="radiogroup" aria-describedby="modalidade-erro"><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="automovel">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 16v-4l1.8-4.2A2 2 0 0 1 6.6 6.5h10.8a2 2 0 0 1 1.8 1.3L21 12v4"/><path d="M3 12h18"/><path d="M3 16h2m4 0h6m4 0h2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><span class="op-nome">Automóvel</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="motocicleta">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l3.5-6h5.5l4 6"/><path d="M14.5 10L13 6h3"/><path d="M9 10l2.5 6h2"/></svg><span class="op-nome">Motocicleta</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="vida">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="9" cy="7.5" r="3"/><path d="M3.5 20v-.5a5.5 5.5 0 0 1 11 0v.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.3A4.6 4.6 0 0 1 21 18.8v1.2"/></svg><span class="op-nome">Vida</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="residencial">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><span class="op-nome">Residencial</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="empresarial">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l1.6-5h14.8L21 10"/><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg><span class="op-nome">Empresarial</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="saude">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M8 12.5h2.2l1-2 2 4 1-2H16"/></svg><span class="op-nome">Saúde</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="rural">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21V9"/><path d="M12 14c-3.2 0-5-2-5-5 3.2 0 5 2 5 5z"/><path d="M12 11.5c0-3 1.8-5 5-5 0 3-1.8 5-5 5z"/><path d="M4 21h16"/></svg><span class="op-nome">Rural / Agronegócio</span></span></label><label class="op-seguro"><input type="radio" name="modalidade-opcao" value="outros">
+          <span class="op-caixa"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12h7M12 8.5v7"/></svg><span class="op-nome">Outros seguros</span></span></label></div>
+          <div class="campo sem-js"><label for="modalidade">Seguro de interesse</label>
+            <select id="modalidade" name="modalidade" required aria-describedby="modalidade-erro"><option value="">Escolha uma opção</option><option value="automovel">Automóvel</option><option value="motocicleta">Motocicleta</option><option value="vida">Vida</option><option value="residencial">Residencial</option><option value="empresarial">Empresarial</option><option value="saude">Saúde</option><option value="rural">Rural / Agronegócio</option><option value="outros">Outros seguros</option></select></div>
+          <p id="modalidade-erro" class="erro" hidden></p>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><span class="etapa-num" aria-hidden="true">2</span>Seus dados para contato</legend>
+          <div class="campos">
+            <div class="campo"><label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
+              <p id="nome-erro" class="erro" hidden></p></div>
+            <div class="campo"><label for="whatsapp">WhatsApp com DDD</label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(66) 99999-0000" required aria-describedby="whatsapp-erro">
+              <p id="whatsapp-erro" class="erro" hidden></p></div>
+            <div class="campo"><label for="email">E-mail</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com" required aria-describedby="email-erro">
+              <p id="email-erro" class="erro" hidden></p></div>
+            <div class="campo"><label for="cidade">Cidade/UF</label>
+              <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Confresa-MT" required aria-describedby="cidade-erro">
+              <p id="cidade-erro" class="erro" hidden></p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><span class="etapa-num" aria-hidden="true">3</span>Quer contar mais alguma coisa?</legend>
+          <div class="campo"><label for="mensagem">Mensagem <span class="opc">(opcional)</span></label>
+            <textarea id="mensagem" name="mensagem" maxlength="600" placeholder="Ex.: quero cotar o seguro da caminhonete e da casa." aria-describedby="mensagem-dica"></textarea>
+            <p id="mensagem-dica" class="dica">Não envie documentos nem dados de saúde por aqui.</p></div>
+          <div class="campo"><label class="consent" for="consentimento">
             <input id="consentimento" name="consentimento" type="checkbox" required aria-describedby="consentimento-erro">
             <span>Ao enviar, você concorda que a GERMAX entre em contato para atender sua solicitação. Consulte nossa <a href="privacidade.html">Política de Privacidade</a>.</span></label>
             <p id="consentimento-erro" class="erro" hidden></p></div>
-        </div>
-        <button class="btn btn-ouro" type="submit">Continuar no WhatsApp</button>
+        </fieldset>
+
+        <button class="btn btn-ouro btn-enviar" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-wa"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a3.6 3.6 0 0 1-1.7-1.7l.8-1-1-2z"/></svg>Continuar no WhatsApp</button>
       </form>
       <div id="sucesso" class="sucesso" hidden aria-live="polite">
         <h2 id="sucesso-titulo" tabindex="-1">Sua mensagem está pronta</h2>
@@ -92,15 +120,18 @@
       </div>
     </div>
     <aside class="apoio" aria-labelledby="apoio-t">
+      <div class="zap-previa" aria-hidden="true">
+        <div class="zap-topo"><img src="assets/favicon-64.png" width="32" height="32" alt=""><div><strong>GERMAX Seguros</strong><span>(66) 98426-1760</span></div></div>
+        <div class="zap-fundo"><p class="zap-balao" id="zap-texto">Olá, gostaria de uma cotação de seguro.</p></div>
+      </div>
+      <p class="zap-legenda">É assim que a sua mensagem vai chegar à GERMAX. Ela muda enquanto você preenche.</p>
       <h2 id="apoio-t">O que acontece depois</h2>
-      <ol>
-        <li>A GERMAX recebe sua mensagem no WhatsApp.</li>
-        <li>Entramos em contato para entender sua necessidade e pedir só os dados necessários.</li>
-        <li>Você recebe as opções e decide com calma.</li>
+      <ol class="depois">
+        <li><span>1</span>A GERMAX recebe sua mensagem no WhatsApp.</li>
+        <li><span>2</span>Entramos em contato para entender sua necessidade.</li>
+        <li><span>3</span>Você recebe as opções e decide com calma.</li>
       </ol>
-      <p>Prefere conversar agora?</p>
-      <p><a class="btn btn-linha" href="https://wa.me/5566984261760?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20seguro." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-wa"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a3.6 3.6 0 0 1-1.7-1.7l.8-1-1-2z"/></svg>Falar no WhatsApp</a></p>
-      <p class="pequeno">WhatsApp (66) 98426-1760<br>germaxcorretora@outlook.com</p>
+      <p class="pequeno">Prefere falar direto? <a href="https://wa.me/5566984261760?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20seguro." rel="noopener">WhatsApp (66) 98426-1760</a> · <a href="mailto:germaxcorretora@outlook.com">germaxcorretora@outlook.com</a></p>
     </aside>
   </div>
 </section>

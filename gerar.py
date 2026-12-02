@@ -919,42 +919,65 @@ def sobre():
 # ---------------------------------------------------------------- Cotação
 def cotacao():
     opcoes = "".join(f'<option value="{m["slug"]}">{m["nome"]}</option>' for m in MODALIDADES)
-    corpo = f'''<section class="abertura" aria-labelledby="h1" style="padding-bottom:16px">
+    blocos = "".join(f'''<label class="op-seguro"><input type="radio" name="modalidade-opcao" value="{m["slug"]}">
+          <span class="op-caixa">{icone(m["slug"])}<span class="op-nome">{m["nome"]}</span></span></label>''' for m in MODALIDADES)
+    check = '<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    corpo = f'''<section class="cot-topo" aria-labelledby="h1">
   <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Cotação</li></ol></nav>
     <h1 id="h1">Peça sua cotação</h1>
-    <p class="lead">Preencha os dados abaixo. Ao continuar, o WhatsApp abre com a mensagem pronta para você revisar e enviar à GERMAX.</p>
+    <p class="lead">Leva cerca de 1 minuto. No fim, o WhatsApp abre com a mensagem pronta para você revisar e enviar à GERMAX.</p>
+    <ul class="garantias">
+      <li>{check}Sem compromisso</li>
+      <li>{check}Só os dados necessários</li>
+      <li>{check}Nada fica salvo no site</li>
+    </ul>
   </div>
 </section>
-<section class="secao" style="padding-top:16px" aria-label="Formulário de cotação">
+<section class="secao cot-corpo" aria-label="Formulário de cotação">
   <div class="wrap form-area">
     <div>
       <form id="form-cotacao" class="form" novalidate>
         <div id="resumo-erros" class="resumo-erros" tabindex="-1" role="alert" hidden><p id="resumo-titulo"></p><ul id="resumo-lista"></ul></div>
-        <div class="campos">
-          <div class="campo"><label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
-            <p id="nome-erro" class="erro" hidden></p></div>
-          <div class="campo"><label for="whatsapp">WhatsApp com DDD</label>
-            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(66) 99999-0000" required aria-describedby="whatsapp-erro">
-            <p id="whatsapp-erro" class="erro" hidden></p></div>
-          <div class="campo"><label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erro">
-            <p id="email-erro" class="erro" hidden></p></div>
-          <div class="campo"><label for="cidade">Cidade/UF</label>
-            <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Confresa-MT" required aria-describedby="cidade-erro">
-            <p id="cidade-erro" class="erro" hidden></p></div>
-          <div class="campo cheio"><label for="modalidade">Seguro de interesse</label>
-            <select id="modalidade" name="modalidade" required aria-describedby="modalidade-erro"><option value="">Escolha uma opção</option>{opcoes}</select>
-            <p id="modalidade-erro" class="erro" hidden></p></div>
-          <div class="campo cheio"><label for="mensagem">Mensagem <span class="opc">(opcional)</span></label>
-            <textarea id="mensagem" name="mensagem" maxlength="600" aria-describedby="mensagem-dica"></textarea>
-            <p id="mensagem-dica" class="dica">Conte o que quer proteger. Não envie documentos nem dados de saúde por aqui.</p></div>
-          <div class="campo cheio"><label class="consent" for="consentimento">
+
+        <fieldset class="etapa">
+          <legend><span class="etapa-num" aria-hidden="true">1</span>Qual seguro você procura?</legend>
+          <div class="grade-seguros" role="radiogroup" aria-describedby="modalidade-erro">{blocos}</div>
+          <div class="campo sem-js"><label for="modalidade">Seguro de interesse</label>
+            <select id="modalidade" name="modalidade" required aria-describedby="modalidade-erro"><option value="">Escolha uma opção</option>{opcoes}</select></div>
+          <p id="modalidade-erro" class="erro" hidden></p>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><span class="etapa-num" aria-hidden="true">2</span>Seus dados para contato</legend>
+          <div class="campos">
+            <div class="campo"><label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
+              <p id="nome-erro" class="erro" hidden></p></div>
+            <div class="campo"><label for="whatsapp">WhatsApp com DDD</label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(66) 99999-0000" required aria-describedby="whatsapp-erro">
+              <p id="whatsapp-erro" class="erro" hidden></p></div>
+            <div class="campo"><label for="email">E-mail</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com" required aria-describedby="email-erro">
+              <p id="email-erro" class="erro" hidden></p></div>
+            <div class="campo"><label for="cidade">Cidade/UF</label>
+              <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Confresa-MT" required aria-describedby="cidade-erro">
+              <p id="cidade-erro" class="erro" hidden></p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><span class="etapa-num" aria-hidden="true">3</span>Quer contar mais alguma coisa?</legend>
+          <div class="campo"><label for="mensagem">Mensagem <span class="opc">(opcional)</span></label>
+            <textarea id="mensagem" name="mensagem" maxlength="600" placeholder="Ex.: quero cotar o seguro da caminhonete e da casa." aria-describedby="mensagem-dica"></textarea>
+            <p id="mensagem-dica" class="dica">Não envie documentos nem dados de saúde por aqui.</p></div>
+          <div class="campo"><label class="consent" for="consentimento">
             <input id="consentimento" name="consentimento" type="checkbox" required aria-describedby="consentimento-erro">
             <span>Ao enviar, você concorda que a GERMAX entre em contato para atender sua solicitação. Consulte nossa <a href="privacidade.html">Política de Privacidade</a>.</span></label>
             <p id="consentimento-erro" class="erro" hidden></p></div>
-        </div>
-        <button class="btn btn-ouro" type="submit">Continuar no WhatsApp</button>
+        </fieldset>
+
+        <button class="btn btn-ouro btn-enviar" type="submit">{ICO_WA}Continuar no WhatsApp</button>
       </form>
       <div id="sucesso" class="sucesso" hidden aria-live="polite">
         <h2 id="sucesso-titulo" tabindex="-1">Sua mensagem está pronta</h2>
@@ -971,20 +994,23 @@ def cotacao():
       </div>
     </div>
     <aside class="apoio" aria-labelledby="apoio-t">
+      <div class="zap-previa" aria-hidden="true">
+        <div class="zap-topo"><img src="assets/favicon-64.png" width="32" height="32" alt=""><div><strong>GERMAX Seguros</strong><span>{WHATS_EXIBIR}</span></div></div>
+        <div class="zap-fundo"><p class="zap-balao" id="zap-texto">Olá, gostaria de uma cotação de seguro.</p></div>
+      </div>
+      <p class="zap-legenda">É assim que a sua mensagem vai chegar à GERMAX. Ela muda enquanto você preenche.</p>
       <h2 id="apoio-t">O que acontece depois</h2>
-      <ol>
-        <li>A GERMAX recebe sua mensagem no WhatsApp.</li>
-        <li>Entramos em contato para entender sua necessidade e pedir só os dados necessários.</li>
-        <li>Você recebe as opções e decide com calma.</li>
+      <ol class="depois">
+        <li><span>1</span>A GERMAX recebe sua mensagem no WhatsApp.</li>
+        <li><span>2</span>Entramos em contato para entender sua necessidade.</li>
+        <li><span>3</span>Você recebe as opções e decide com calma.</li>
       </ol>
-      <p>Prefere conversar agora?</p>
-      <p><a class="btn btn-linha" href="{wa()}" rel="noopener">{ICO_WA}Falar no WhatsApp</a></p>
-      <p class="pequeno">WhatsApp {WHATS_EXIBIR}<br>{EMAIL}</p>
+      <p class="pequeno">Prefere falar direto? <a href="{wa()}" rel="noopener">WhatsApp {WHATS_EXIBIR}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </aside>
   </div>
 </section>'''
     pagina("cotacao.html", titulo="Fazer cotação de seguro | GERMAX Confresa-MT",
-           descricao="Peça sua cotação de seguro com a GERMAX. Formulário curto com envio pelo WhatsApp.",
+           descricao="Peça sua cotação de seguro com a GERMAX em cerca de 1 minuto. Formulário curto com envio pelo WhatsApp, sem compromisso.",
            corpo=corpo, atual="cotacao")
 
 

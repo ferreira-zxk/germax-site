@@ -610,3 +610,49 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 .resp-card .ico-circ{margin:0;flex:none;color:var(--ouro-texto)}
 .resp-card strong{display:block;font:600 1.5rem/1.2 var(--serif)}
 .resp-card span{display:block;color:var(--texto-2);font-size:15px}
+
+/* ---------- Página de cotação ---------- */
+.cot-topo{padding-block:clamp(28px,5vw,56px) 8px}
+.cot-topo .lead{margin-bottom:18px}
+.garantias{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.garantias li{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
+.garantias .ico{width:20px;height:20px;color:var(--ouro-texto);stroke-width:2.2}
+.cot-corpo{padding-top:24px}
+.etapa{border:0;margin:0 0 28px;padding:0;min-width:0}
+.etapa legend{display:flex;align-items:center;gap:12px;padding:0;margin-bottom:16px;font:600 1.6rem/1.2 var(--serif);color:var(--tinta)}
+.etapa-num{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ouro);color:var(--preto);font:700 15px/1 var(--sans)}
+.etapa+.etapa{margin-top:36px}
+.grade-seguros{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.js .grade-seguros{display:grid}
+.js .sem-js{display:none}
+@media(min-width:640px){.grade-seguros{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.op-seguro{position:relative;display:block;cursor:pointer}
+.op-seguro input{position:absolute;opacity:0;width:1px;height:1px}
+.op-caixa{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:84px;height:100%;padding:12px 12px 10px;border:1.5px solid var(--linha);border-radius:6px;background:var(--campo);transition:border-color .15s,background .15s}
+.op-caixa .ico{width:26px;height:26px;color:var(--ouro-texto)}
+.op-nome{font-weight:600;font-size:15px;line-height:1.25}
+.op-seguro:hover .op-caixa{border-color:var(--ouro)}
+.op-seguro input:checked+.op-caixa{border-color:var(--ouro);background:color-mix(in srgb,var(--ouro) 14%,var(--campo));box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.op-seguro input:checked+.op-caixa::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.op-seguro input:focus-visible+.op-caixa{outline:3px solid var(--tinta);outline-offset:2px}
+.etapa:has(#modalidade[aria-invalid=true]) .op-caixa{border-color:var(--erro)}
+.btn-enviar{min-height:56px;font-size:17px}
+.form .btn-enviar{margin-top:4px}
+@media(min-width:640px){.form .btn-enviar{width:100%}}
+/* Prévia da mensagem do WhatsApp */
+.apoio{border-top:0;padding-top:0}
+.zap-previa{border-radius:12px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.zap-topo{display:flex;align-items:center;gap:10px;background:var(--preto);color:var(--marfim);padding:10px 14px}
+.zap-topo img{border-radius:50%;background:var(--marfim)}
+.zap-topo strong{display:block;font-size:15px}
+.zap-topo span{display:block;font-size:13px;color:#BFB6A6}
+.zap-fundo{background:#EFE7D8;padding:18px 14px 22px;min-height:150px;display:flex;justify-content:flex-end;align-items:flex-start}
+.zap-balao{position:relative;margin:0;max-width:92%;background:#E2D2B0;color:#111;border-radius:10px 2px 10px 10px;padding:10px 12px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+:root[data-tema=escuro] .zap-fundo{background:#24211D}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]) .zap-fundo{background:#24211D}}
+.zap-legenda{font-size:14px;color:var(--texto-2);margin:10px 0 28px}
+.apoio h2{font-size:1.7rem;margin-top:0}
+.depois{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.depois li{display:flex;gap:12px;align-items:flex-start;color:var(--texto-2)}
+.depois span{display:grid;place-items:center;flex:none;width:26px;height:26px;border:1.5px solid var(--ouro);border-radius:50%;color:var(--ouro-texto);font-size:13px;font-weight:700}
+@media(max-width:959px){.zap-fundo{min-height:0}.apoio{margin-top:8px}}
