@@ -659,3 +659,9 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 
 
 .cta-in h2+p{margin-top:10px}
+
+/* Ações do cartão: se não couberem lado a lado (cartão estreito, zoom ou fonte maior no navegador),
+   o botão "Cotar" desce para a linha de baixo em vez de cobrir o link "Conhecer opções" */
+.card-acoes{flex-wrap:wrap;row-gap:10px}
+.card .mais{flex-shrink:0}
+.card-cotar{margin-left:auto}
