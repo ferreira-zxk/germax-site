@@ -3,7 +3,7 @@
 # Quando tiver o domínio, descomente "domains" e troque pelo endereço real.
 services:
   - type: web
-    name: germax-seguros
+    name: germax-site
     runtime: static
     buildCommand: echo "Site estático, sem etapa de build"
     staticPublishPath: .
