@@ -119,6 +119,35 @@
     atualizarBotao();
   }
 
+  /* Luz que acompanha o mouse nos cartões e dentro dos botões (só com mouse e sem "reduzir movimento").
+     Cartões ganham brilho na superfície e contorno aceso; botões ganham só o brilho por dentro. */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const raiz = document.documentElement;
+    raiz.classList.add('luz-on');
+    const CAIXAS = '.card, .passos.cartoes > li, .contato-cartao, .resp-card, .form, .op-caixa';
+    const BOTOES = '.btn:not(.wa-flutuante), .filtro-btn';
+    document.querySelectorAll(CAIXAS).forEach(el => el.classList.add('luz-alvo', 'luz-borda'));
+    document.querySelectorAll(BOTOES).forEach(el => el.classList.add('luz-alvo', 'luz-botao'));
+    let alvos = [...document.querySelectorAll('.luz-alvo')];
+    let x = -999, y = -999, pendente = false;
+    const mover = () => {
+      // posição do mouse dentro de cada elemento; só os que estão na tela são atualizados
+      for (const el of alvos) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > innerHeight + 300 || r.width === 0) continue;
+        el.style.setProperty('--cx', (x - r.left) + 'px'); el.style.setProperty('--cy', (y - r.top) + 'px');
+      }
+      pendente = false;
+    };
+    const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(mover); } };
+    document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; pedir(); }, { passive: true });
+    const apagar = () => { x = -999; y = -999; pedir(); };
+    window.addEventListener('scroll', pedir, { passive: true });
+    raiz.addEventListener('mouseleave', apagar);
+    window.addEventListener('blur', apagar);
+  }
+
   /* Mascote (Max, o falcão): mostra uma dica uma vez por visita, depois de alguns segundos.
      Só abre sozinho com o aviso de cookies fechado; some sozinho depois de 15 s se ninguém interagir. */
   const mascoteEl = document.querySelector('[data-mascote]');

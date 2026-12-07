@@ -685,3 +685,27 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 .card-acoes{flex-wrap:wrap;row-gap:10px}
 .card .mais{flex-shrink:0}
 .card-cotar{margin-left:auto}
+
+/* ---------- Luz que acompanha o mouse (nos cartões) ----------
+   O JavaScript calcula a posição do mouse dentro de cada cartão (--cx, --cy). Só em computador (mouse)
+   e sem "reduzir movimento". --borda-luz é a cor do contorno aceso: bronze no modo claro, dourado no escuro. */
+:root{--borda-luz:#9A6C1F}
+:root[data-tema=escuro]{--borda-luz:#F3D795}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]){--borda-luz:#F3D795}}
+/* Cartões e caixas (.luz-borda): brilho suave na superfície e contorno aceso perto do mouse.
+   Botões (.luz-botao): só o brilho por dentro. O cartão vizinho também recebe o brilho que "vaza". */
+.luz-alvo{--cx:-999px;--cy:-999px;--card-luz:rgba(176,128,48,.28);--botao-luz:rgba(176,128,48,.30)}
+:root[data-tema=escuro] .luz-alvo,.escuro .luz-alvo{--card-luz:rgba(255,236,200,.22);--botao-luz:rgba(255,236,200,.28)}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]) .luz-alvo{--card-luz:rgba(255,236,200,.22);--botao-luz:rgba(255,236,200,.28)}}
+.luz-on .luz-borda{position:relative;background-image:radial-gradient(circle 320px at var(--cx) var(--cy),var(--card-luz) 0%,transparent 75%)}
+.luz-on .luz-borda::before{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;padding:2.5px;pointer-events:none;
+  background:radial-gradient(circle 260px at var(--cx) var(--cy),var(--borda-luz) 0%,color-mix(in srgb,var(--borda-luz) 65%,transparent) 50%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* Botões: no dourado o brilho é claro; nos de contorno, bronze (claro) ou dourado (escuro).
+   A classe repetida garante que o brilho continue quando o botão muda de cor ao passar o mouse. */
+.luz-on .luz-botao.luz-botao.luz-botao{position:relative;background-image:radial-gradient(circle 90px at var(--cx) var(--cy),var(--botao-luz) 0%,transparent 100%)}
+.luz-on .btn-ouro.luz-botao.luz-botao.luz-botao{--botao-luz:rgba(255,250,235,.55)}
+/* botão de contorno com o mouse em cima fica preenchido (escuro ou marfim): o brilho vira dourado médio, que aparece nos dois */
+.luz-on .btn-linha.luz-botao.luz-botao.luz-botao:hover,.luz-on .escuro .btn-linha.luz-botao.luz-botao.luz-botao:hover{--botao-luz:rgba(201,160,82,.55)}
+@media print{.luz-on .luz-alvo{background-image:none!important}.luz-on .luz-borda::before{display:none}}
