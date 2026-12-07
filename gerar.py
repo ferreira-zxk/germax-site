@@ -762,7 +762,7 @@ def home():
     <div>
       <h2 id="ond-t">Atendimento em Confresa e região</h2>
       <p class="lead">Atendemos clientes de Confresa e do Vale do Araguaia. Venha conversar pessoalmente ou fale com a gente pelos canais abaixo.</p>
-      <p><a class="btn btn-linha" href="{MAPA}" rel="noopener">Ver no mapa</a></p>
+      <div class="acoes"><a class="btn btn-linha" href="{MAPA}" rel="noopener">Ver no mapa</a></div>
     </div>
     {contatos_cartao(mapa=False, responsavel=True)}
   </div>

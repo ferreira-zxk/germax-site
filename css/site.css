@@ -659,3 +659,29 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 
 
 .cta-in h2+p{margin-top:10px}
+
+/* ---------- Proporções dos botões ----------
+   Três tamanhos, sempre com a mesma relação entre altura, espaço lateral e letra:
+   compacto 44 px (topo e cartões), normal 48 px, destaque 56 px (avaliação e envio do formulário). */
+.btn{padding:12px 24px}
+.menu .btn,.card-cotar{min-height:44px;padding:10px 20px;font-size:15px}
+.btn-grande,.btn-enviar{min-height:56px;padding:14px 32px;font-size:17px}
+.btn svg,.btn .ico-wa{width:20px;height:20px}
+/* Aviso de cookies: no celular os dois botões ficam um embaixo do outro, com a largura toda,
+   em vez de lado a lado apertados (o "Somente essenciais" quebrava em duas linhas) */
+.cookies-acoes .btn{padding-inline:20px;white-space:nowrap}
+@media(max-width:519px){.cookies-acoes{grid-template-columns:1fr}}
+.cot-cel{padding:8px 12px;font-size:14px}
+@media(max-width:380px){.cot-cel{padding:8px 10px}}
+/* Cartões de seguro: "Conhecer opções" e "Cotar" precisam caber lado a lado sem um cobrir o outro.
+   Link em 14 px, botão compacto e 4 colunas só a partir de 1280 px (antes disso, 2 colunas). */
+.card .mais{font-size:14px}
+.card-cotar{padding:10px 16px}
+@media(min-width:1040px) and (max-width:1279px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card-acoes{gap:8px}
+.card-cotar{padding-inline:14px}
+@media(min-width:560px){.card{padding-inline:20px}.card-foto{width:calc(100% + 40px);margin-inline:-20px}}
+/* Garantia: se ainda faltar espaço (fonte maior no navegador, por exemplo), o "Cotar" desce de linha em vez de cobrir o link */
+.card-acoes{flex-wrap:wrap;row-gap:10px}
+.card .mais{flex-shrink:0}
+.card-cotar{margin-left:auto}
