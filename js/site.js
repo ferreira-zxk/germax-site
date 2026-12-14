@@ -51,7 +51,11 @@
          Ele só roda depois que a pessoa clica em "Aceitar todos". */
     };
     const raiz = document.documentElement;
-    const espaco = () => raiz.style.setProperty('--cookies-h', banner.hidden ? '0px' : banner.offsetHeight + 'px');
+    // No celular o balão ocupa a largura toda, então o WhatsApp, o mascote e o fim da página sobem para não ficar por baixo.
+    // A partir de 700 px ele fica pequeno no centro e não encosta em nada: não precisa reservar espaço.
+    const balaoLargo = window.matchMedia('(min-width: 700px)');
+    const espaco = () => raiz.style.setProperty('--cookies-h', banner.hidden || balaoLargo.matches ? '0px' : (banner.offsetHeight + 12) + 'px');
+    balaoLargo.addEventListener('change', espaco);
     const roBanner = new ResizeObserver(espaco);
     roBanner.observe(banner);
     const mostrar = () => { banner.hidden = false; espaco(); };

@@ -709,3 +709,25 @@ a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 /* botão de contorno com o mouse em cima fica preenchido (escuro ou marfim): o brilho vira dourado médio, que aparece nos dois */
 .luz-on .btn-linha.luz-botao.luz-botao.luz-botao:hover,.luz-on .escuro .btn-linha.luz-botao.luz-botao.luz-botao:hover{--botao-luz:rgba(201,160,82,.55)}
 @media print{.luz-on .luz-alvo{background-image:none!important}.luz-on .luz-borda::before{display:none}}
+
+/* ---------- Aviso de cookies em balão ----------
+   Pequeno e flutuante, com cantos arredondados e sombra. No celular ocupa a largura com margem;
+   a partir de 700 px fica com 380 px no centro, longe do mascote (esquerda) e do WhatsApp (direita). */
+.cookies{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:14px 16px 16px;
+  border:1px solid color-mix(in srgb,var(--ouro) 55%,transparent);border-top-width:1px;border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.cookies-in{display:block;max-width:none}
+.cookies h2{font-size:1.25rem;margin:0 0 2px}
+.cookies p{font-size:14px;line-height:1.45;margin:0 0 12px}
+.cookies p a{color:var(--ouro-texto);font-weight:600}
+.cookies-acoes,.cookies-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cookies-acoes .btn{min-height:42px;padding:8px 12px;font-size:14px}
+@media(min-width:700px){
+  .cookies{left:50%;right:auto;bottom:20px;width:380px;transform:translateX(-50%)}
+  .cookies-in{display:block}
+  .cookies-acoes{display:grid}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cookies:not([hidden]){animation:cookies-surgir .3s ease-out}
+  @keyframes cookies-surgir{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+}
